@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Стек домашней лаборатории: Proxmox VE, Kubernetes, Cilium и Longhorn.">
+  <title>Стек домашней лаборатории</title>
+  <link rel="icon" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/theme.css">
+  <link rel="stylesheet" href="./assets/stack.css">
+</head>
+<body>
+  <header class="masthead"><div class="frame"><a href="./">Homelab</a><a href="#stack">Стек</a></div></header>
+  <main class="frame">
+    <section class="intro">
+      <h1>Стек домашней лаборатории</h1>
+      <p>Кластер Kubernetes на виртуальных машинах Proxmox VE. Cilium отвечает за сеть, а Longhorn хранит данные приложений и отправляет резервные копии на TrueNAS.</p>
+    </section>
+    <section id="stack" aria-labelledby="stack-title">
+      <h2 id="stack-title">Компоненты</h2>
+      <table>
+        <thead><tr><th scope="col">Слой</th><th scope="col">Технология</th><th scope="col">Как используется</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Виртуализация</th><td>Proxmox VE</td><td>Шесть узлов. Виртуальные машины рабочих узлов Kubernetes распределены по разным хостам.</td></tr>
+          <tr><th scope="row">Подготовка ВМ</th><td>Terraform</td><td>Модуль описывает виртуальные машины кластера.</td></tr>
+          <tr><th scope="row">Kubernetes</th><td>kubeadm · Ubuntu · containerd</td><td>Три узла control plane и три worker-узла. Keepalived предоставляет виртуальный IP для API.</td></tr>
+          <tr><th scope="row">Сеть Kubernetes</th><td>Cilium</td><td>CNI установлен через Helm и заменяет kube-proxy.</td></tr>
+          <tr><th scope="row">Хранилище</th><td>Longhorn</td><td>Постоянные тома используют выделенные диски рабочих узлов.</td></tr>
+          <tr><th scope="row">Резервные копии</th><td>TrueNAS SCALE · NFS</td><td>TrueNAS принимает резервные копии Longhorn и предоставляет NFS для Proxmox.</td></tr>
+          <tr><th scope="row">Локальная сеть</th><td>MikroTik · UniFi</td><td>MikroTik обслуживает локальный DNS, UniFi управляет точками доступа Wi‑Fi.</td></tr>
+          <tr><th scope="row">Панель состояния</th><td>Homepage</td><td>Показывает состояние узлов Proxmox и сети UniFi.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer class="frame footer-note">По структуре раздела <a href="https://github.com/VizzleTF/homelab#stack">Stack в VizzleTF/homelab</a>.</footer>
+</body>
+</html>
